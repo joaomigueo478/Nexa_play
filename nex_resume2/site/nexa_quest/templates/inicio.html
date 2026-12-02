@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nexa Play | Aprenda. Jogue. Evolua.</title>
+
+    <style>
+        /* =====================================
+           CONFIGURAÇÕES GERAIS
+        ===================================== */
+
+        :root {
+            --creme: #F0EEE4;
+            --claro: #FAFAF3;
+            --verde: #98D611;
+            --escuro: #551887;
+            --roxo: #721ABF;
+            --violeta: #8A2BE2;
+            --texto: #342044;
+            --suave: #68547B;
+            --borda: rgba(85, 24, 135, .14);
+            --sombra: 0 18px 45px rgba(65, 27, 91, .10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+            background: var(--claro);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* =====================================
+           INTRODUÇÃO ANIMADA
+        ===================================== */
+
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--escuro);
+            animation: introSubir 1.1s cubic-bezier(.77, 0, .18, 1) 3.5s forwards;
+        }
+
+        .intro-conteudo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            animation: aparecer 1s ease forwards,
+                       desaparecer .7s ease 2.6s forwards;
+        }
+
+        .intro-mascote {
+            width: 135px;
+            height: 135px;
+            object-fit: contain;
+        }
+
+        .intro-marca {
+            display: block;
+            width: clamp(180px, 38vw, 300px);
+            height: auto;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(.85);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes desaparecer {
+            to {
+                opacity: 0;
+                transform: scale(.85);
+            }
+        }
+
+        @keyframes introSubir {
+            to {
+                transform: translateY(-100%);
+                visibility: hidden;
+            }
+        }
+
+       
+
+        /* =====================================
+           APRESENTAÇÃO PRINCIPAL
+        ===================================== */
+
+        .hero {
+            position: relative;
+            min-height: 610px;
+            padding: 90px 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 35%, rgba(138,43,226,.12), transparent 30%),
+                linear-gradient(120deg, var(--creme), var(--claro));
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            right: -180px;
+            bottom: -270px;
+            border-radius: 50%;
+            background: rgba(152, 214, 17, .15);
+            filter: blur(2px);
+        }
+
+        .hero-conteudo {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--roxo);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            margin-bottom: 22px;
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.04;
+            letter-spacing: -3px;
+            color: var(--escuro);
+        }
+
+        .hero h1 span {
+            color: var(--roxo);
+        }
+
+        .hero p {
+            max-width: 550px;
+            color: var(--suave);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-botoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .botao-principal {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 25px;
+            border-radius: 12px;
+            background: var(--verde);
+            color: var(--escuro);
+            font-size: 14px;
+            font-weight: 900;
+            transition: .25s;
+        }
+
+        .botao-principal:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(152, 214, 17, .25);
+        }
+
+        .botao-secundario {
+            display: inline-flex;
+            align-items: center;
+            padding: 16px 25px;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            color: var(--roxo);
+            font-size: 14px;
+            font-weight: 800;
+            transition: .25s;
+        }
+
+        .botao-secundario:hover {
+            background: white;
+        }
+
+        .hero-mascote {
+            position: relative;
+            z-index: 1;
+            flex: 0 1 350px;
+            min-width: 240px;
+            padding: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(85, 24, 135, .10);
+            border-radius: 35px;
+            background: rgba(255,255,255,.58);
+            box-shadow: var(--sombra);
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        .hero-mascote img {
+            width: 100%;
+            max-width: 270px;
+            object-fit: contain;
+        }
+
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-13px); }
+        }
+
+        /* =====================================
+           TRANSIÇÃO ENTRE SEÇÕES
+        ===================================== */
+
+        .transicao {
+            height: 100px;
+            margin-top: -1px;
+            background: linear-gradient(to bottom, var(--creme), var(--claro));
+        }
+
+        /* =====================================
+           DISCIPLINAS
+        ===================================== */
+
+        .disciplinas {
+            padding: 75px 9% 100px;
+            background: var(--claro);
+        }
+
+        .titulo-secao {
+            max-width: 700px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .titulo-secao h2 {
+            margin-bottom: 14px;
+            color: var(--escuro);
+            font-size: clamp(30px, 4vw, 45px);
+            letter-spacing: -1.5px;
+        }
+
+        .titulo-secao p:last-child {
+            color: var(--suave);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .grade-disciplinas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card-disciplina {
+            position: relative;
+            min-height: 310px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            border: 1px solid var(--borda);
+            border-radius: 22px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(52, 32, 68, .04);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .card-disciplina:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra);
+        }
+
+        .icone-disciplina {
+            width: 55px;
+            height: 55px;
+            margin-bottom: 25px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: #F0E5FC;
+            font-size: 25px;
+        }
+
+        .categoria {
+            margin-bottom: 9px;
+            color: var(--roxo);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+        }
+
+        .card-disciplina h3 {
+            margin-bottom: 12px;
+            color: var(--escuro);
+            font-size: 22px;
+        }
+
+        .card-disciplina p {
+            margin-bottom: 24px;
+            color: var(--suave);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .link-card {
+            margin-top: auto;
+            color: var(--roxo);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .em-breve {
+            margin-top: auto;
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: #F0EEE4;
+            color: var(--suave);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* =====================================
+           SOBRE O PROJETO
+        ===================================== */
+
+        .sobre {
+            position: relative;
+            padding: 100px 9%;
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            align-items: center;
+            gap: 60px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(138,43,226,.18), transparent 35%),
+                var(--escuro);
+            color: white;
+        }
+
+        .sobre-ilustracao {
+            min-height: 260px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 30px;
+            background: rgba(255,255,255,.07);
+        }
+
+        .sobre-ilustracao img {
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+        }
+
+        .sobre-conteudo .etiqueta {
+            color: var(--verde);
+        }
+
+        .sobre h2 {
+            max-width: 600px;
+            margin-bottom: 20px;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+        }
+
+        .sobre p:not(.etiqueta) {
+            max-width: 600px;
+            color: rgba(255,255,255,.75);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .sobre-destaques {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .destaque {
+            padding: 11px 15px;
+            border: 1px solid rgba(255,255,255,.17);
+            border-radius: 30px;
+            color: var(--verde);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* =====================================
+           CHAMADA FINAL
+        ===================================== */
+
+        .chamada {
+            padding: 95px 9%;
+            text-align: center;
+            background: linear-gradient(140deg, #F0EEE4, #E8D9FA);
+        }
+
+        .chamada h2 {
+            max-width: 750px;
+            margin: 0 auto 18px;
+            color: var(--escuro);
+            font-size: clamp(32px, 5vw, 50px);
+            letter-spacing: -1.5px;
+        }
+
+        .chamada p {
+            max-width: 550px;
+            margin: 0 auto;
+            color: var(--suave);
+            line-height: 1.8;
+        }
+
+        .chamada .botao-principal {
+            margin-top: 28px;
+        }
+
+        /* =====================================
+           RODAPÉ
+        ===================================== */
+
+        .rodape {
+            padding: 35px 9%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: #2D1046;
+            color: white;
+        }
+
+        .rodape-marca img {
+            display: block;
+            width: 122px;
+            height: auto;
+        }
+
+        .rodape p {
+            color: rgba(255,255,255,.65);
+            font-size: 12px;
+        }
+
+        /* =====================================
+           RESPONSIVIDADE
+        ===================================== */
+
+        @media (max-width: 1050px) {
+            .grade-disciplinas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 780px) {
+            .hero {
+                min-height: auto;
+                padding: 75px 7%;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .hero-conteudo {
+                max-width: none;
+            }
+
+            .hero p {
+                margin: auto;
+            }
+
+            .hero-botoes {
+                justify-content: center;
+            }
+
+            .hero-mascote {
+                width: 100%;
+                max-width: 300px;
+                margin: auto;
+            }
+
+            .sobre {
+                grid-template-columns: 1fr;
+                padding: 75px 7%;
+                gap: 35px;
+            }
+
+            .sobre-ilustracao {
+                min-height: 220px;
+            }
+
+            .rodape {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .hero h1 {
+                font-size: 43px;
+                letter-spacing: -2px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-botoes {
+                flex-direction: column;
+            }
+
+            .botao-principal,
+            .botao-secundario {
+                width: 100%;
+            }
+
+            .disciplinas {
+                padding: 65px 6%;
+            }
+
+            .grade-disciplinas {
+                grid-template-columns: 1fr;
+            }
+
+            .card-disciplina {
+                min-height: 270px;
+            }
+
+            .chamada {
+                padding: 75px 7%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .intro {
+                animation-delay: 0s;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../static/css/menu.css">
+    <script defer src="../static/js/menu.js"></script>
+</head>
+
+<body>
+
+    <!-- INTRODUÇÃO ANIMADA -->
+
+    <div class="intro" id="intro">
+        <div class="intro-conteudo">
+            <img src="../static/img/camaleao.png" class="intro-mascote" alt="Mascote Nexa Play">
+            <h1><img src="../static/img/logo-nexa-play-clara.svg" class="intro-marca" alt="Nexa Play" width="300" height="51"></h1>
+        </div>
+    </div>
+
+    
+<!-- CABEÇALHO -->
+
+<nexa-menu data-pagina="inicio"></nexa-menu>
+
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="hero">
+
+            <div class="hero-conteudo">
+
+                <span class="etiqueta">
+                    O CONHECIMENTO NA PONTA DA LÍNGUA
+                </span>
+
+                <h1>
+                    Aprender pode ser uma grande <span>aventura.</span>
+                </h1>
+
+                <p>
+                    Explore novos conhecimentos, enfrente desafios e
+                    transforme seus estudos em uma experiência interativa.
+                    No Nexa Play, cada aprendizado é uma nova conquista.
+                </p>
+
+                <div class="hero-botoes">
+                    <a href="atividade.html" class="botao-principal">
+                        Começar agora <span>→</span>
+                    </a>
+
+                    <a href="sobre.html" class="botao-secundario">
+                        Conheça o projeto
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-mascote">
+                <img
+                    src="../static/img/camaleao.png"
+                    alt="Camaleão roxo, mascote do Nexa Play"
+                >
+            </div>
+
+        </section>
+
+        <div class="transicao"></div>
+
+        <!-- DISCIPLINAS -->
+
+        <section class="disciplinas" id="disciplinas">
+
+            <div class="titulo-secao">
+                <span class="etiqueta">EXPLORE E APRENDA</span>
+
+                <h2>Conhecimento em diferentes caminhos.</h2>
+
+                <p>
+                    Escolha uma área, descubra novos conteúdos e avance
+                    no seu próprio ritmo.
+                </p>
+            </div>
+
+            <div class="grade-disciplinas">
+
+                <article class="card-disciplina">
+                    <div class="icone-disciplina">📚</div>
+                    <span class="categoria">LINGUAGENS</span>
+                    <h3>Português</h3>
+                    <p>
+                        Desenvolva sua interpretação, escrita e domínio
+                        da língua portuguesa.
+                    </p>
+                    <a href="atividade.html" class="link-card">
+                        Explorar disciplina →
+                    </a>
+                </article>
+
+                <article class="card-disciplina">
+                    <div class="icone-disciplina">🔢</div>
+                    <span class="categoria">EXATAS</span>
+                    <h3>Matemática</h3>
+                    <p>
+                        Desafie seu raciocínio lógico e descubra novas
+                        formas de resolver problemas.
+                    </p>
+                    <span class="em-breve">Em breve</span>
+                </article>
+
+                <article class="card-disciplina">
+                    <div class="icone-disciplina">🏛️</div>
+                    <span class="categoria">HUMANIDADES</span>
+                    <h3>História</h3>
+                    <p>
+                        Conheça acontecimentos, sociedades e personagens
+                        que transformaram o mundo.
+                    </p>
+                    <span class="em-breve">Em breve</span>
+                </article>
+
+                <article class="card-disciplina">
+                    <div class="icone-disciplina">🔬</div>
+                    <span class="categoria">CIÊNCIAS</span>
+                    <h3>Biologia</h3>
+                    <p>
+                        Explore a vida, os organismos e os fenômenos
+                        que acontecem na natureza.
+                    </p>
+                    <span class="em-breve">Em breve</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- SOBRE -->
+
+        <section class="sobre" id="sobre">
+
+            <div class="sobre-ilustracao">
+                <img
+                    src="../static/img/camaleao.png"
+                    alt="Mascote Nexa Play"
+                >
+            </div>
+
+            <div class="sobre-conteudo">
+
+                <span class="etiqueta">NOSSA PROPOSTA</span>
+
+                <h2>Estudar não precisa ser uma tarefa repetitiva.</h2>
+
+                <p>
+                    O Nexa Play nasceu com a proposta de aproximar
+                    educação e tecnologia. Nossa plataforma transforma
+                    o processo de aprendizagem em uma experiência
+                    mais dinâmica, acessível e envolvente.
+                </p>
+
+                <div class="sobre-destaques">
+                    <span class="destaque">Aprendizado</span>
+                    <span class="destaque">Tecnologia</span>
+                    <span class="destaque">Interatividade</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHAMADA FINAL -->
+
+        <section class="chamada">
+
+            <span class="etiqueta">SUA PRÓXIMA FASE COMEÇA AQUI</span>
+
+            <h2>Aprenda. Jogue. Evolua.</h2>
+
+            <p>
+                Entre no Nexa Play e descubra uma nova maneira
+                de construir conhecimento.
+            </p>
+
+            <a href="inscricao.html?retorno=atividade" class="botao-principal"
+               data-acao-jornada data-rotulo-sessao="Ir para minhas jornadas →">
+                Criar minha conta →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <a href="inicio.html" class="rodape-marca">
+            <img src="../static/img/logo-nexa-play-clara.svg" alt="Nexa Play" width="122" height="21">
+        </a>
+
+        <p>O conhecimento na ponta da língua.</p>
+
+        <p>© 2026 Nexa Play. Todos os direitos reservados.</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        const intro = document.getElementById("intro");
+        // Remove a abertura depois da animação.
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                intro.remove();
+            }, 4700);
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,443 @@
+:root {
+    --conta-fundo: #f0eee4;
+    --conta-papel: #fffdf8;
+    --conta-roxo: #551887;
+    --conta-texto: #30203e;
+    --conta-suave: #665970;
+    --conta-linha: #e7ddea;
+    --conta-verde: #98d611;
+}
+
+.pagina-perfil {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: radial-gradient(ellipse at 13% 14%, #e9deef 0, transparent 34rem), var(--conta-fundo);
+    color: var(--conta-texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.pagina-usuario {
+    box-sizing: border-box;
+    flex: 1;
+    width: min(1100px, calc(100% - clamp(2rem, 8vw, 7rem)));
+    margin: 0 auto;
+    padding: clamp(1.6rem, 5vw, 3.5rem) 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.conta-status {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--conta-linha);
+    border-radius: 14px;
+    background: var(--conta-papel);
+    color: var(--conta-roxo);
+    font-size: 0.925rem;
+    font-weight: 700;
+}
+
+.perfil {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+    min-height: 12.25rem;
+    padding: clamp(1.4rem, 4vw, 2.75rem);
+    border-radius: 26px;
+    background: linear-gradient(115deg, #381050, #531980 55%, #7325a8);
+    box-shadow: 0 14px 34px rgba(56, 16, 80, 0.19);
+    color: #fffdf8;
+}
+
+.perfil:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.perfil::before {
+    position: absolute;
+    z-index: -1;
+    inset: -14rem -5rem auto auto;
+    width: 37rem;
+    height: 37rem;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 28px, rgb(255 255 255 / 9%) 29px 30px);
+    content: "";
+}
+
+.perfil-identidade {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: clamp(0.9rem, 3vw, 1.6rem);
+}
+
+.perfil-avatar {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: clamp(3.25rem, 7vw, 4.85rem);
+    aspect-ratio: 1;
+    border-radius: 22px;
+    background: var(--conta-verde);
+    color: #381050;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+}
+
+.perfil-dados {
+    min-width: 0;
+}
+
+.perfil-rotulo {
+    margin: 0 0 0.3rem;
+    color: #c1ee70;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.nome-usuario {
+    margin: 0;
+    font-size: clamp(1.65rem, 4.2vw, 3.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+}
+
+.email-usuario {
+    margin: 0.6rem 0 0;
+    color: #f1dff5;
+    font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.perfil-mascote {
+    display: block;
+    width: clamp(6.5rem, 15vw, 10.5rem);
+    height: auto;
+    flex: 0 0 auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 15px rgb(39 10 52 / 42%));
+}
+
+.conta-paineis {
+    display: grid;
+    grid-template-areas: "jornadas configuracoes";
+    grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 1fr);
+    align-items: start;
+    gap: 1.35rem;
+    margin-top: 1.35rem;
+}
+
+.cartao-conta {
+    min-width: 0;
+    padding: clamp(1.15rem, 3vw, 1.9rem);
+    border: 1px solid var(--conta-linha);
+    border-radius: 22px;
+    background: var(--conta-papel);
+    box-shadow: 0 6px 16px rgba(71, 42, 88, 0.06);
+}
+
+.cartao-conta h2 {
+    margin: 0 0 1rem;
+    color: var(--conta-roxo);
+    font-size: clamp(1.2rem, 2.65vw, 1.55rem);
+    letter-spacing: -0.035em;
+}
+
+.configuracoes-conta {
+    grid-area: configuracoes;
+}
+
+.jornada-conta {
+    grid-area: jornadas;
+}
+
+.jornadas-conta {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.jornadas-conta li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    min-height: 2.3rem;
+    padding: 0.65rem 0;
+    overflow-wrap: anywhere;
+}
+
+.jornadas-conta li + li {
+    border-top: 1px solid var(--conta-linha);
+}
+
+.jornadas-conta strong {
+    color: var(--conta-texto);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.jornadas-conta span {
+    padding: 0.35rem 0.7rem;
+    border-radius: 1rem;
+    background: #f0ebf3;
+    color: #55455f;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.jornadas-conta span[data-estado="disponivel"],
+.jornadas-conta span[data-estado="concluida"] {
+    background: #e9f5d3;
+    color: #305407;
+}
+
+.jornadas-conta span[data-estado="andamento"] {
+    background: #efe3fa;
+    color: #541c82;
+}
+
+.jornada-vazia {
+    margin: 0;
+    color: var(--conta-suave);
+    line-height: 1.5;
+}
+
+.configuracoes-acoes {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.configuracao-botao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    min-height: 3.3rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--conta-linha);
+    border-radius: 14px;
+    background: #f8f1fb;
+    color: var(--conta-roxo);
+    font: inherit;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+}
+
+.configuracao-botao:hover {
+    border-color: #c6a7d7;
+    background: #f1e4f8;
+}
+
+.configuracao-seta {
+    font-size: 1.25em;
+    line-height: 1;
+}
+
+.acoes-conta {
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--conta-linha);
+}
+
+.acoes-conta button {
+    min-height: 44px;
+    padding: 0.55rem 0.45rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--conta-roxo);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.acoes-conta button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.pagina-usuario button:focus-visible,
+.conta-dialogo :is(input, button):focus-visible {
+    outline: 3px solid #8a2be2;
+    outline-offset: 3px;
+}
+
+.conta-dialogo {
+    box-sizing: border-box;
+    width: min(30rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: clamp(1.2rem, 4vw, 2rem);
+    overflow: auto;
+    border: 1px solid var(--conta-linha);
+    border-radius: 22px;
+    background: var(--conta-papel);
+    color: var(--conta-texto);
+    box-shadow: 0 20px 70px rgba(30, 12, 41, 0.29);
+}
+
+.conta-dialogo::backdrop {
+    background: rgb(34 14 48 / 62%);
+    backdrop-filter: blur(3px);
+}
+
+.conta-dialogo form {
+    display: grid;
+    gap: 1rem;
+}
+
+.dialogo-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.dialogo-cabecalho h2 {
+    margin: 0;
+    color: var(--conta-roxo);
+    font-size: clamp(1.35rem, 4vw, 1.7rem);
+    letter-spacing: -0.035em;
+}
+
+.dialogo-fechar {
+    display: grid;
+    flex: 0 0 44px;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: #f4ebf7;
+    color: var(--conta-roxo);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.conta-campo {
+    display: grid;
+    gap: 0.45rem;
+    color: var(--conta-texto);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.conta-campo input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #c9b5d3;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--conta-texto);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.conta-ajuda {
+    margin: -0.5rem 0 0;
+    color: var(--conta-suave);
+    font-size: 0.82rem;
+}
+
+.dialogo-feedback {
+    margin: 0;
+    padding: 0.7rem 0.75rem;
+    border-radius: 10px;
+    background: #fce9eb;
+    color: #842537;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.dialogo-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
+}
+
+.dialogo-acoes button {
+    min-height: 44px;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--conta-roxo);
+    border-radius: 12px;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.dialogo-secundario {
+    background: transparent;
+    color: var(--conta-roxo);
+}
+
+.dialogo-principal {
+    background: var(--conta-roxo);
+    color: #fffdf8;
+}
+
+.dialogo-acoes button:hover,
+.dialogo-fechar:hover {
+    filter: brightness(0.92);
+}
+
+.pagina-usuario button:disabled,
+.conta-dialogo button:disabled {
+    opacity: 0.62;
+    cursor: default;
+}
+
+.rodape-conta {
+    padding: 1rem;
+    color: #68547b;
+    font-size: 11px;
+    text-align: center;
+}
+
+.rodape-conta p {
+    margin: 0.25rem 0;
+}
+
+.rodape-conta .logo-rodape {
+    vertical-align: middle;
+}
+
+@media (max-width: 720px) {
+    .conta-paineis {
+        grid-template-areas: "configuracoes" "jornadas";
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .perfil {
+        min-height: 9rem;
+    }
+
+    .perfil-mascote {
+        display: none;
+    }
+
+    .perfil::before {
+        inset: -15rem -15rem auto auto;
+    }
+}

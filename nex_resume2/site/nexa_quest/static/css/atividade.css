@@ -1,0 +1,175 @@
+:root {
+    --creme: #f0eee4;
+    --verde: #98d611;
+    --roxo-escuro: #551887;
+    --violeta: #8a2be2;
+    --texto: #342044;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--creme);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+main {
+    width: min(90%, 70rem);
+    margin: 2rem auto 4rem;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--roxo-escuro);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.cartao {
+    margin-bottom: 1rem;
+    padding: clamp(1rem, 4vw, 1.75rem);
+    border: 1px solid var(--roxo-escuro);
+    border-radius: 1.25rem;
+    background: #fffdf5;
+}
+
+.cartao h2,
+.cartao h3 {
+    margin-top: 0;
+}
+
+.progresso p {
+    margin: 0.25rem 0;
+}
+
+.progresso label,
+dialog label {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.progresso progress {
+    width: 100%;
+    height: 1.25rem;
+    accent-color: var(--roxo-escuro);
+}
+
+summary {
+    color: var(--roxo-escuro);
+    cursor: pointer;
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
+.missoes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.missao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgb(85 24 135 / 25%);
+}
+
+.missao p,
+.missao h3 {
+    margin: 0.25rem 0;
+}
+
+.grade-conquistas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+}
+
+button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--roxo-escuro);
+    border-radius: 2rem;
+    background: var(--roxo-escuro);
+    color: var(--verde);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 900;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+button.secundario {
+    background: transparent;
+    color: var(--roxo-escuro);
+}
+
+:focus-visible {
+    outline: 3px solid var(--violeta);
+    outline-offset: 3px;
+}
+
+dialog.cartao {
+    width: min(90vw, 36rem);
+    max-height: 90vh;
+    margin: auto;
+    color: var(--texto);
+}
+
+dialog::backdrop {
+    background: rgb(52 32 68 / 65%);
+}
+
+fieldset {
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--roxo-escuro);
+    border-radius: 0.75rem;
+}
+
+.opcao {
+    display: flex;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+#link-compartilhamento {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    border: 1px solid var(--roxo-escuro);
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}

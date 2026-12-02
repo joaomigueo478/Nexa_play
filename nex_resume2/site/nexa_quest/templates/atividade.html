@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas jornadas | Nexa Play</title>
+    <link rel="stylesheet" href="/static/css/atividade.css">
+    <link rel="stylesheet" href="../static/css/menu.css">
+    <script defer src="../static/js/menu.js"></script>
+</head>
+<body>
+    <nexa-menu data-pagina="atividade"></nexa-menu>
+
+    <main>
+        <h1>Minhas jornadas</h1>
+        <p id="status-atividade" role="status">Carregando suas jornadas…</p>
+
+        <section class="cartao progresso" id="progresso" aria-labelledby="titulo-progresso" hidden>
+            <h2 id="titulo-progresso">Minha evolução</h2>
+            <p id="nivel"></p>
+            <p id="xp"></p>
+            <label for="barra-progresso" id="meta-xp" hidden></label>
+            <progress id="barra-progresso" hidden></progress>
+        </section>
+
+        <div id="jornadas"></div>
+
+        <section class="conquistas" id="conquistas" aria-labelledby="titulo-conquistas" hidden>
+            <h2 id="titulo-conquistas">Minhas conquistas</h2>
+            <div class="grade-conquistas" id="lista-conquistas"></div>
+        </section>
+
+    </main>
+
+    <dialog class="cartao" id="dialogo-missao" aria-labelledby="titulo-missao">
+        <h2 id="titulo-missao"></h2>
+        <p id="descricao-missao"></p>
+        <p id="enunciado"></p>
+        <form id="form-resposta" method="post">
+            <fieldset id="opcoes">
+                <legend>Escolha uma resposta</legend>
+            </fieldset>
+            <p id="status-resposta" role="status" hidden></p>
+            <div class="acoes">
+                <button type="button" id="fechar-missao" class="secundario">Fechar</button>
+                <button type="submit" id="enviar-resposta">Enviar resposta</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="cartao" id="dialogo-compartilhar" aria-labelledby="titulo-compartilhar">
+        <h2 id="titulo-compartilhar">Compartilhar conquista</h2>
+        <label for="link-compartilhamento">Link público da conquista</label>
+        <input id="link-compartilhamento" type="url" readonly>
+        <p id="status-compartilhamento" role="status" hidden></p>
+        <div class="acoes">
+            <button type="button" id="fechar-compartilhamento" class="secundario">Fechar</button>
+            <button type="button" id="copiar-link">Copiar link</button>
+        </div>
+    </dialog>
+
+    <script type="module" src="/static/js/atividade.js"></script>
+</body>
+</html>

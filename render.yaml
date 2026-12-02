@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: nexa-play
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    envVars:
+      - key: NODE_VERSION
+        value: "24.22.1"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DB_ENGINE
+        value: tidb
+      - key: DB_TLS
+        value: "true"
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: nexa_play
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

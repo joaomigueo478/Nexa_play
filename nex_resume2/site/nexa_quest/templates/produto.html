@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#551887">
+    <title>Planos | Nexa Play</title>
+
+    <style>
+        :root {
+            --creme: #F0EEE4;
+            --claro: #FAFAF3;
+            --verde: #98D611;
+            --escuro: #551887;
+            --roxo: #721ABF;
+            --violeta: #8A2BE2;
+            --texto: #342044;
+            --suave: #68547B;
+            --borda: rgba(85, 24, 135, .14);
+            --sombra: 0 18px 45px rgba(65, 27, 91, .10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: var(--creme);
+            color: var(--texto);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* ESTRUTURA PRINCIPAL */
+
+        .layout {
+            min-height: calc(100vh - var(--nexa-altura-menu));
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            min-width: 0;
+            padding: 28px clamp(20px, 5vw, 68px) 34px;
+        }
+
+        .cabecalho-pagina {
+            max-width: 1240px;
+            margin: 0 auto 25px;
+        }
+
+        .migalha {
+            color: var(--suave);
+            font-size: .82rem;
+        }
+
+        .migalha b {
+            color: var(--roxo);
+        }
+
+        /* APRESENTAÇÃO */
+
+        .apresentacao {
+            position: relative;
+            max-width: 1240px;
+            margin: 0 auto 35px;
+            padding: clamp(28px, 5vw, 45px);
+            overflow: hidden;
+            border: 1px solid var(--borda);
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 95% 10%, #98d61130, transparent 25%),
+                linear-gradient(135deg, #fffef8, #f4eafa);
+            box-shadow: var(--sombra);
+        }
+
+        .etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: var(--roxo);
+            font-size: .75rem;
+            font-weight: 950;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .etiqueta::before {
+            content: "";
+            width: 22px;
+            height: 3px;
+            border-radius: 5px;
+            background: var(--verde);
+        }
+
+        .apresentacao h1 {
+            max-width: 700px;
+            margin-bottom: 13px;
+            color: var(--escuro);
+            font-size: clamp(2.1rem, 4vw, 3.4rem);
+            letter-spacing: -1.8px;
+            line-height: 1.15;
+        }
+
+        .apresentacao h1 span {
+            color: var(--roxo);
+        }
+
+        .apresentacao p {
+            max-width: 680px;
+            color: var(--suave);
+            font-size: 1rem;
+        }
+
+        /* BENEFÍCIOS COMPARTILHADOS */
+
+        .beneficios-gerais {
+            max-width: 1240px;
+            margin: 0 auto 42px;
+            padding: 23px 26px;
+            border: 1px solid var(--borda);
+            border-radius: 21px;
+            background: #ffffffa8;
+        }
+
+        .beneficios-gerais h2 {
+            margin-bottom: 17px;
+            color: var(--escuro);
+            font-size: 1.05rem;
+        }
+
+        .lista-geral {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px 25px;
+        }
+
+        .beneficio-geral {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--suave);
+            font-size: .88rem;
+        }
+
+        .check {
+            display: grid;
+            width: 25px;
+            height: 25px;
+            flex: 0 0 25px;
+            place-items: center;
+            border-radius: 9px;
+            color: var(--escuro);
+            background: #98d61135;
+            font-size: .85rem;
+            font-weight: 950;
+        }
+
+        /* PLANOS */
+
+        .secao-planos {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding-bottom: 65px;
+        }
+
+        .cabecalho-secao {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .cabecalho-secao h2 {
+            margin-bottom: 8px;
+            color: var(--escuro);
+            font-size: clamp(1.65rem, 3vw, 2.25rem);
+            letter-spacing: -.7px;
+        }
+
+        .cabecalho-secao p {
+            color: var(--suave);
+            font-size: .92rem;
+        }
+
+        .grade-planos {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 20px;
+        }
+
+        .plano {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 27px 23px 24px;
+            border: 1px solid var(--borda);
+            border-radius: 24px;
+            background: var(--claro);
+            box-shadow: 0 12px 30px #411b5b0d;
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+
+        .plano:hover {
+            transform: translateY(-7px);
+            border-color: #721abf65;
+            box-shadow: 0 20px 40px #411b5b18;
+        }
+
+        .plano.genius {
+            border: 2px solid var(--roxo);
+            background:
+                radial-gradient(circle at 100% 0%, #98d61120, transparent 30%),
+                linear-gradient(150deg, #fffefb, #f4eafa);
+        }
+
+        .plano.prime {
+            color: white;
+            border: 1px solid #8a2be2;
+            background:
+                radial-gradient(circle at 90% 0%, #98d61135, transparent 30%),
+                linear-gradient(150deg, #48116F, #6416A0 65%, #8128C5);
+        }
+
+        .plano-tag {
+            align-self: flex-start;
+            margin-bottom: 17px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            color: var(--escuro);
+            background: #98d61130;
+            font-size: .68rem;
+            font-weight: 950;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .genius .plano-tag {
+            color: white;
+            background: var(--roxo);
+        }
+
+        .prime .plano-tag {
+            color: var(--escuro);
+            background: var(--verde);
+        }
+
+        .plano h3 {
+            margin-bottom: 5px;
+            color: var(--escuro);
+            font-size: 1.45rem;
+            letter-spacing: -.5px;
+        }
+
+        .prime h3 {
+            color: white;
+        }
+
+        .descricao-plano {
+            min-height: 43px;
+            color: var(--suave);
+            font-size: .82rem;
+        }
+
+        .prime .descricao-plano {
+            color: #ffffffbd;
+        }
+
+        .preco {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            margin: 22px 0 5px;
+            color: var(--escuro);
+        }
+
+        .preco strong {
+            font-size: clamp(2rem, 3vw, 2.6rem);
+            font-weight: 950;
+            letter-spacing: -1.5px;
+        }
+
+        .preco span {
+            color: var(--suave);
+            font-size: .82rem;
+        }
+
+        .prime .preco,
+        .prime .preco span {
+            color: white;
+        }
+
+        .periodo {
+            margin-bottom: 20px;
+            color: var(--suave);
+            font-size: .75rem;
+        }
+
+        .prime .periodo {
+            color: #ffffffa8;
+        }
+
+        .divisor {
+            height: 1px;
+            margin-bottom: 19px;
+            background: var(--borda);
+        }
+
+        .prime .divisor {
+            background: #ffffff30;
+        }
+
+        .titulo-beneficios {
+            margin-bottom: 13px;
+            color: var(--escuro);
+            font-size: .84rem;
+            font-weight: 900;
+        }
+
+        .prime .titulo-beneficios {
+            color: var(--verde);
+        }
+
+        .lista-plano {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .lista-plano li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: var(--suave);
+            font-size: .82rem;
+            line-height: 1.45;
+        }
+
+        .lista-plano li::before {
+            content: "✦";
+            flex: 0 0 auto;
+            color: var(--roxo);
+            font-size: .85rem;
+        }
+
+        .prime .lista-plano li {
+            color: #ffffffd9;
+        }
+
+        .prime .lista-plano li::before {
+            color: var(--verde);
+        }
+
+        /* RODAPÉ */
+
+        .rodape {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 24px 0 5px;
+            border-top: 1px solid var(--borda);
+            color: var(--suave);
+            text-align: center;
+            font-size: .82rem;
+        }
+
+        .rodape .logo-rodape {
+            vertical-align: middle;
+        }
+
+        .rodape p + p {
+            margin-top: 4px;
+            font-size: .75rem;
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 1100px) {
+            .conteudo {
+                padding-inline: 30px;
+            }
+
+            .grade-planos {
+                gap: 13px;
+            }
+
+            .plano {
+                padding: 23px 17px;
+            }
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 850px) {
+            .grade-planos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .plano.prime {
+                grid-column: 1 / -1;
+                max-width: 520px;
+                width: 100%;
+                justify-self: center;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .conteudo {
+                padding: 17px 17px 25px;
+            }
+
+            .cabecalho-pagina {
+                margin-bottom: 18px;
+            }
+
+            .apresentacao {
+                padding: 27px 22px;
+                border-radius: 22px;
+            }
+
+            .apresentacao h1 {
+                font-size: clamp(2rem, 9vw, 2.8rem);
+            }
+
+            .beneficios-gerais {
+                padding: 20px;
+            }
+
+            .lista-geral {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .secao-planos {
+                padding-bottom: 48px;
+            }
+
+            .grade-planos {
+                grid-template-columns: 1fr;
+            }
+
+            .plano.prime {
+                grid-column: auto;
+                max-width: none;
+            }
+
+            .plano {
+                padding: 25px 22px;
+            }
+
+            .descricao-plano {
+                min-height: 0;
+            }
+
+            .preco strong {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../static/css/menu.css">
+    <script defer src="../static/js/menu.js"></script>
+</head>
+
+<body>
+    <nexa-menu data-pagina="produto"></nexa-menu>
+
+    <div class="layout">
+        <main class="conteudo">
+
+            <div class="cabecalho-pagina">
+
+                <p class="migalha">
+                    Nexa Play / <b>Produtos</b>
+                </p>
+
+            </div>
+
+            <!-- APRESENTAÇÃO -->
+
+            <section class="apresentacao">
+
+                <span class="etiqueta">Nossos planos</span>
+
+                <h1>
+                    Sua jornada de aprendizado começa
+                    <span>aqui.</span>
+                </h1>
+
+                <p>
+                    Escolha a experiência que combina com seus objetivos.
+                    Evolua no seu ritmo e transforme conhecimento em conquistas.
+                </p>
+
+            </section>
+
+            <!-- BENEFÍCIOS COMPARTILHADOS -->
+
+            <section class="beneficios-gerais">
+
+                <h2>Todos os planos incluem:</h2>
+
+                <div class="lista-geral">
+
+                    <div class="beneficio-geral">
+                        <span class="check">✓</span>
+                        Acesso ao jogo e às disciplinas disponíveis.
+                    </div>
+
+                    <div class="beneficio-geral">
+                        <span class="check">✓</span>
+                        Quizzes, desafios e atividades interativas.
+                    </div>
+
+                    <div class="beneficio-geral">
+                        <span class="check">✓</span>
+                        Acompanhamento de desempenho e progresso.
+                    </div>
+
+                    <div class="beneficio-geral">
+                        <span class="check">✓</span>
+                        Sistema de evolução e conquistas.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PLANOS DE ASSINATURA -->
+
+            <section class="secao-planos" id="planos">
+
+                <header class="cabecalho-secao">
+
+                    <span class="etiqueta">Escolha sua experiência</span>
+
+                    <h2>Encontre seu próximo nível.</h2>
+
+                    <p>Três planos. Diferentes formas de evoluir.</p>
+
+                </header>
+
+                <div class="grade-planos">
+
+                    <!-- PLANO ESTUDIOSO -->
+
+                    <article class="plano">
+
+                        <span class="plano-tag">Mensal</span>
+
+                        <h3>Estudioso</h3>
+
+                        <p class="descricao-plano">
+                            Para quem quer começar sua jornada e aprender todos os dias.
+                        </p>
+
+                        <div class="preco">
+                            <strong>R$ 89,99</strong>
+                        </div>
+
+                        <p class="periodo">Cobrança mensal</p>
+
+                        <div class="divisor"></div>
+
+                        <p class="titulo-beneficios">
+                            Vantagens adicionais
+                        </p>
+
+                        <ul class="lista-plano">
+
+                            <li>Missões semanais exclusivas.</li>
+
+                            <li>Personalização básica do perfil.</li>
+
+                            <li>Acesso a recompensas especiais do mês.</li>
+
+                        </ul>
+
+                    </article>
+
+                    <!-- PLANO GÊNIO -->
+
+                    <article class="plano genius">
+
+                        <span class="plano-tag">Mais vantajoso</span>
+
+                        <h3>Usuário Gênio</h3>
+
+                        <p class="descricao-plano">
+                            Para quem deseja manter a evolução durante o ano inteiro.
+                        </p>
+
+                        <div class="preco">
+                            <strong>R$ 129,99</strong>
+                        </div>
+
+                        <p class="periodo">Cobrança anual</p>
+
+                        <div class="divisor"></div>
+
+                        <p class="titulo-beneficios">
+                            Vantagens adicionais
+                        </p>
+
+                        <ul class="lista-plano">
+
+                            <li>Todos os benefícios do plano Estudioso.</li>
+
+                            <li>Recompensas exclusivas por temporada.</li>
+
+                            <li>Emblema especial de Usuário Gênio.</li>
+
+                            <li>Personalização ampliada do perfil.</li>
+
+                        </ul>
+
+                    </article>
+
+                    <!-- PLANO PRIME -->
+
+                    <article class="plano prime">
+
+                        <span class="plano-tag">Experiência premium</span>
+
+                        <h3>Usuário Prime</h3>
+
+                        <p class="descricao-plano">
+                            Uma experiência diferenciada para quem quer aproveitar tudo.
+                        </p>
+
+                        <div class="preco">
+                            <strong>A definir</strong>
+                        </div>
+
+                        <p class="periodo">Assinatura anual Prime</p>
+
+                        <div class="divisor"></div>
+
+                        <p class="titulo-beneficios">
+                            Vantagens exclusivas
+                        </p>
+
+                        <ul class="lista-plano">
+
+                            <li>Todos os benefícios dos planos anteriores.</li>
+
+                            <li>Acesso antecipado a novos conteúdos e recursos.</li>
+
+                            <li>Itens cosméticos e personalizações exclusivas.</li>
+
+                            <li>Missões e eventos especiais Prime.</li>
+
+                            <li>Emblema lendário de Usuário Prime.</li>
+
+                            <li>Suporte prioritário.</li>
+
+                        </ul>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+
+            <footer class="rodape">
+
+                <p>
+                    <img class="logo-rodape" src="../static/img/logo-nexa-play.svg" alt="Nexa Play" width="70" height="12">
+                    — Aprenda. Jogue. Evolua.
+                </p>
+
+                <p>
+                    © 2026 Nexa Play. Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+</body>
+</html>

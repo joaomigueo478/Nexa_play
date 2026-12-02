@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.nexa-logs/
+.nexa-previa
+.env
+.env.*
+!.env.example
+npm-debug.log*

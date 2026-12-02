@@ -1,0 +1,18 @@
+{
+  "name": "nexa-quest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env nex_resume2/site/nexa_quest/server/index.js",
+    "db:init": "node --env-file-if-exists=.env nex_resume2/site/nexa_quest/server/setup.js",
+    "test:integration": "node nex_resume2/site/nexa_quest/scripts/integration.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  }
+}

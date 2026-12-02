@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#551887">
+
+    <title>Benefícios | Nexa Play</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+           CONFIGURAÇÕES GERAIS
+        ========================= */
+
+        :root {
+            --creme: #F0EEE4;
+            --claro: #FAFAF3;
+            --verde: #98D611;
+            --escuro: #551887;
+            --roxo: #721ABF;
+            --violeta: #8A2BE2;
+            --texto: #342044;
+            --suave: #68547B;
+            --borda: rgba(85, 24, 135, .14);
+            --sombra: 0 18px 45px rgba(65, 27, 91, .10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: var(--creme);
+            color: var(--texto);
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* =========================
+           ESTRUTURA PRINCIPAL
+        ========================= */
+
+        .layout {
+            min-height: calc(100vh - var(--nexa-altura-menu));
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            min-width: 0;
+            padding: 28px clamp(20px, 5vw, 68px) 34px;
+        }
+
+        .cabecalho-pagina {
+            max-width: 1240px;
+            margin: 0 auto 25px;
+        }
+
+        .migalha {
+            color: var(--suave);
+            font-size: .82rem;
+        }
+
+        .migalha b {
+            color: var(--roxo);
+        }
+
+        /* =========================
+           APRESENTAÇÃO
+        ========================= */
+
+        .apresentacao {
+            position: relative;
+
+            max-width: 1240px;
+            margin: 0 auto 35px;
+            padding: clamp(28px, 5vw, 45px);
+
+            overflow: hidden;
+
+            border: 1px solid var(--borda);
+            border-radius: 28px;
+
+            background:
+                radial-gradient(circle at 95% 10%, #98d61130, transparent 25%),
+                linear-gradient(135deg, #fffef8, #f4eafa);
+
+            box-shadow: var(--sombra);
+        }
+
+        .etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-bottom: 14px;
+
+            color: var(--roxo);
+            font-size: .75rem;
+            font-weight: 900;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .etiqueta::before {
+            content: "";
+            width: 22px;
+            height: 3px;
+            border-radius: 5px;
+            background: var(--verde);
+        }
+
+        .apresentacao h1 {
+            max-width: 760px;
+            margin-bottom: 13px;
+
+            color: var(--escuro);
+            font-size: clamp(2.1rem, 4vw, 3.4rem);
+            letter-spacing: -1.8px;
+            line-height: 1.15;
+        }
+
+        .apresentacao h1 span {
+            color: var(--roxo);
+        }
+
+        .apresentacao p {
+            max-width: 680px;
+            color: var(--suave);
+            font-size: 1rem;
+        }
+
+        /* =========================
+           RECURSOS
+        ========================= */
+
+        .secao-recursos {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 18px 0 55px;
+        }
+
+        .cabecalho-recursos {
+            max-width: 720px;
+            margin: 0 auto 38px;
+            text-align: center;
+        }
+
+        .cabecalho-recursos .etiqueta {
+            margin-bottom: 10px;
+        }
+
+        .cabecalho-recursos h2 {
+            margin-bottom: 12px;
+            color: var(--escuro);
+            font-size: clamp(1.7rem, 3vw, 2.35rem);
+            line-height: 1.2;
+            letter-spacing: -.8px;
+        }
+
+        .cabecalho-recursos p {
+            color: var(--suave);
+            font-size: .96rem;
+        }
+
+        .recursos {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .cartao {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+            min-height: 255px;
+            padding: 27px 24px 25px;
+
+            overflow: hidden;
+
+            border: 1px solid var(--borda);
+            border-radius: 23px;
+
+            background: var(--claro);
+            box-shadow: 0 12px 30px #411b5b0d;
+
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+
+        .cartao::after {
+            content: "";
+            position: absolute;
+
+            width: 115px;
+            height: 115px;
+
+            right: -52px;
+            bottom: -58px;
+
+            border: 1px solid #721abf20;
+            border-radius: 50%;
+
+            pointer-events: none;
+        }
+
+        .cartao:hover {
+            transform: translateY(-7px);
+            border-color: #721abf65;
+            box-shadow: 0 20px 40px #411b5b18;
+        }
+
+        .icone {
+            display: grid;
+            width: 54px;
+            height: 54px;
+            margin-bottom: 20px;
+            place-items: center;
+
+            border-radius: 17px;
+            background: #98d61130;
+
+            font-size: 1.7rem;
+        }
+
+        .cartao h3 {
+            margin-bottom: 9px;
+            color: var(--escuro);
+            font-size: 1.13rem;
+            letter-spacing: -.3px;
+        }
+
+        .cartao p {
+            color: var(--suave);
+            font-size: .88rem;
+            line-height: 1.7;
+        }
+
+        .detalhe {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-top: auto;
+            padding-top: 17px;
+
+            color: var(--roxo);
+            font-size: .76rem;
+            font-weight: 800;
+        }
+
+        .detalhe::before {
+            content: "✦";
+            color: var(--verde);
+            font-size: 1rem;
+        }
+
+        /* =========================
+           CHAMADA FINAL
+        ========================= */
+
+        .chamada {
+            position: relative;
+
+            max-width: 1240px;
+            margin: 0 auto 55px;
+            padding: clamp(30px, 5vw, 48px);
+
+            overflow: hidden;
+
+            border-radius: 26px;
+
+            color: white;
+            text-align: center;
+
+            background:
+                radial-gradient(circle at 10% 100%, #98d61128, transparent 30%),
+                linear-gradient(135deg, #48116F, #6416A0 55%, #8128C5);
+
+            box-shadow: var(--sombra);
+        }
+
+        .chamada h2 {
+            margin-bottom: 10px;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            letter-spacing: -.7px;
+        }
+
+        .chamada p {
+            margin-bottom: 24px;
+            color: #ffffffc9;
+            font-size: .95rem;
+        }
+
+        .botao-claro {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            min-height: 48px;
+            padding: 12px 23px;
+
+            border-radius: 13px;
+
+            color: var(--escuro);
+            background: var(--verde);
+
+            font-size: .9rem;
+            font-weight: 900;
+
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .botao-claro:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px #0002;
+        }
+
+        /* =========================
+           RODAPÉ
+        ========================= */
+
+        .rodape {
+            padding: 28px 20px 12px;
+
+            border-top: 1px solid var(--borda);
+
+            color: var(--suave);
+            text-align: center;
+            font-size: .8rem;
+        }
+
+        .rodape p + p {
+            margin-top: 5px;
+        }
+
+        .rodape .logo-rodape {
+            vertical-align: middle;
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 1100px) {
+            .recursos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 850px) {
+
+            .conteudo {
+                padding: 20px clamp(16px, 4vw, 30px) 28px;
+            }
+
+            .cabecalho-pagina {
+                margin-bottom: 18px;
+            }
+
+        }
+
+        /* CELULARES PEQUENOS */
+
+        @media (max-width: 600px) {
+
+            .recursos {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .cartao {
+                min-height: 0;
+                padding: 23px;
+            }
+
+            .secao-recursos {
+                padding-top: 8px;
+            }
+
+            .apresentacao {
+                border-radius: 22px;
+            }
+
+            .chamada {
+                border-radius: 22px;
+            }
+
+            .rodape {
+                padding-top: 23px;
+            }
+        }
+
+        /* ACESSIBILIDADE */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="../static/css/menu.css">
+    <script defer src="../static/js/menu.js"></script>
+</head>
+
+<body>
+    <nexa-menu data-pagina="beneficios"></nexa-menu>
+
+    <div class="layout">
+        <main class="conteudo">
+
+            <div class="cabecalho-pagina">
+
+                <p class="migalha">
+                    Nexa Play / <b>Benefícios</b>
+                </p>
+
+            </div>
+
+            <!-- APRESENTAÇÃO -->
+
+            <section class="apresentacao">
+
+                <span class="etiqueta">
+                    Sua jornada começa aqui
+                </span>
+
+                <h1>
+                    Descubra tudo o que você pode
+                    <span>conquistar.</span>
+                </h1>
+
+                <p>
+                    Cada recurso foi pensado para deixar sua experiência de
+                    aprendizagem mais interativa, interessante e envolvente.
+                </p>
+
+            </section>
+
+            <!-- RECURSOS -->
+
+            <section class="secao-recursos" id="beneficios">
+
+                <header class="cabecalho-recursos">
+
+                    <span class="etiqueta">
+                        O que você encontra por aqui
+                    </span>
+
+                    <h2>
+                        Aprender também pode ser uma aventura.
+                    </h2>
+
+                    <p>
+                        Explore as ferramentas que transformam seus estudos
+                        em uma experiência de descoberta e evolução.
+                    </p>
+
+                </header>
+
+                <div class="recursos">
+
+                    <article class="cartao">
+
+                        <div class="icone" aria-hidden="true">📚</div>
+
+                        <h3>Aprenda por disciplinas</h3>
+
+                        <p>
+                            Explore conteúdos de diferentes matérias escolares
+                            e amplie seus conhecimentos no seu ritmo.
+                        </p>
+
+                        <span class="detalhe">
+                            Conhecimento para todos
+                        </span>
+
+                    </article>
+
+                    <article class="cartao">
+
+                        <div class="icone" aria-hidden="true">🎮</div>
+
+                        <h3>Estude jogando</h3>
+
+                        <p>
+                            Pratique o que aprendeu por meio de atividades e
+                            desafios que deixam o estudo mais dinâmico.
+                        </p>
+
+                        <span class="detalhe">
+                            Aprenda na prática
+                        </span>
+
+                    </article>
+
+                    <article class="cartao">
+
+                        <div class="icone" aria-hidden="true">🧠</div>
+
+                        <h3>Teste seus conhecimentos</h3>
+
+                        <p>
+                            Responda a perguntas, exercite a memória e descubra
+                            quais assuntos merecem mais atenção.
+                        </p>
+
+                        <span class="detalhe">
+                            Desafie sua mente
+                        </span>
+
+                    </article>
+
+                    <article class="cartao">
+
+                        <div class="icone" aria-hidden="true">🚀</div>
+
+                        <h3>Evolua no seu ritmo</h3>
+
+                        <p>
+                            Avance gradualmente, revise os conteúdos e construa
+                            sua aprendizagem etapa por etapa.
+                        </p>
+
+                        <span class="detalhe">
+                            Um passo de cada vez
+                        </span>
+
+                    </article>
+
+                    <article class="cartao">
+
+                        <div class="icone" aria-hidden="true">🏆</div>
+
+                        <h3>Supere desafios</h3>
+
+                        <p>
+                            Transforme seus estudos em metas e use cada
+                            atividade como uma chance de superar limites.
+                        </p>
+
+                        <span class="detalhe">
+                            Seu próximo nível espera
+                        </span>
+
+                    </article>
+
+                    <article class="cartao">
+
+                        <div class="icone" aria-hidden="true">🌎</div>
+
+                        <h3>Conhecimento para todos</h3>
+
+                        <p>
+                            Uma proposta de aprendizagem para diferentes
+                            idades, interesses e momentos da vida.
+                        </p>
+
+                        <span class="detalhe">
+                            Sempre é tempo de aprender
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- CHAMADA FINAL -->
+
+            <section class="chamada">
+
+                <h2>
+                    Pronto para começar sua jornada?
+                </h2>
+
+                <p>
+                    Descubra o que você pode conquistar com o Nexa Play.
+                </p>
+
+                <a href="inscricao.html?retorno=atividade" class="botao-claro" data-acao-jornada>
+                    Quero começar!
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </section>
+
+            <!-- RODAPÉ -->
+
+            <footer class="rodape">
+
+                <p>
+                    <img class="logo-rodape" src="../static/img/logo-nexa-play.svg" alt="Nexa Play" width="70" height="12">
+                    — Aprenda. Jogue. Evolua.
+                </p>
+
+                <p>
+                    Conhecimento é o começo de toda aventura.
+                </p>
+
+                <p>
+                    © 2026 Nexa Play. Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+</body>
+</html>

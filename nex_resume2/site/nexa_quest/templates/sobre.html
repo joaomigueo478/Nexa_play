@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#551887">
+    <title>Sobre Nós | Nexa Play</title>
+
+    <style>
+        :root {
+            --creme: #F0EEE4;
+            --claro: #FAFAF3;
+            --verde: #98D611;
+            --escuro: #551887;
+            --roxo: #721ABF;
+            --violeta: #8A2BE2;
+            --texto: #342044;
+            --suave: #68547B;
+            --borda: rgba(85, 24, 135, .14);
+            --sombra: 0 18px 45px rgba(65, 27, 91, .10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
+        body {
+            min-width: 320px;
+            overflow-x: hidden;
+            background: var(--creme);
+            color: var(--texto);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .layout {
+            min-height: calc(100vh - var(--nexa-altura-menu));
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            min-width: 0;
+            padding: 28px clamp(20px, 5vw, 68px) 34px;
+        }
+
+        .cabecalho-pagina {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            max-width: 1240px;
+            margin: 0 auto 25px;
+        }
+
+        .migalha {
+            color: var(--suave);
+            font-size: .82rem;
+        }
+
+        .migalha b {
+            color: var(--roxo);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            display: grid;
+            place-items: center;
+            max-width: 1240px;
+            min-height: 390px;
+            margin: 0 auto 72px;
+            padding: clamp(28px, 5vw, 56px);
+            overflow: hidden;
+            border: 1px solid #55188714;
+            border-radius: 30px;
+            background:
+                radial-gradient(circle at 90% 15%, #98d6112e, transparent 25%),
+                linear-gradient(135deg, #fffef8, #f4eafa);
+            box-shadow: var(--sombra);
+        }
+
+        .hero::after {
+            content: "NQ";
+            position: absolute;
+            right: 30%;
+            bottom: -100px;
+            color: #721abf09;
+            font-size: 22rem;
+            font-weight: 950;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .hero-texto {
+            position: relative;
+            width: min(100%, 650px);
+            z-index: 1;
+        }
+
+        .etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            color: var(--roxo);
+            font-size: .75rem;
+            font-weight: 950;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .etiqueta::before {
+            content: "";
+            width: 22px;
+            height: 3px;
+            border-radius: 5px;
+            background: var(--verde);
+        }
+
+        h1 {
+            line-height: 1.2;
+        }
+
+        .hero h1 {
+            max-width: 650px;
+            margin-bottom: 17px;
+            color: var(--escuro);
+            font-size: clamp(2.2rem, 4.3vw, 4rem);
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: var(--roxo);
+        }
+
+        .hero-texto > p {
+            max-width: 590px;
+            margin-bottom: 14px;
+            color: var(--suave);
+            font-size: clamp(.96rem, 1.2vw, 1.08rem);
+        }
+
+        .texto-destaque {
+            color: var(--roxo);
+            font-weight: 800;
+        }
+
+        .rodape {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 24px 0 5px;
+            border-top: 1px solid var(--borda);
+            color: var(--suave);
+            text-align: center;
+            font-size: .82rem;
+        }
+
+        .rodape .logo-rodape {
+            vertical-align: middle;
+        }
+
+        .rodape p + p {
+            margin-top: 4px;
+            font-size: .75rem;
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 1050px) {
+            .conteudo {
+                padding-inline: 30px;
+            }
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 780px) {
+            .conteudo {
+                padding: 22px clamp(18px, 5vw, 38px) 30px;
+            }
+
+            .cabecalho-pagina {
+                margin-bottom: 20px;
+            }
+
+            .hero {
+                min-height: 340px;
+                margin-bottom: 62px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .conteudo {
+                padding: 17px 17px 25px;
+            }
+
+            .cabecalho-pagina {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .hero {
+                min-height: auto;
+                margin-bottom: 58px;
+                padding: 28px 23px 20px;
+                border-radius: 23px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.2rem, 10vw, 3.1rem);
+                letter-spacing: -1.4px;
+            }
+
+            .rodape {
+                padding-top: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../static/css/menu.css">
+    <script defer src="../static/js/menu.js"></script>
+</head>
+
+<body>
+    <nexa-menu data-pagina="sobre"></nexa-menu>
+
+    <div class="layout">
+        <main class="conteudo">
+
+            <div class="cabecalho-pagina">
+
+                <p class="migalha">
+                    Nexa Play / <b>Sobre nós</b>
+                </p>
+
+            </div>
+
+            <!-- APRESENTAÇÃO -->
+
+            <section class="hero" id="inicio">
+
+                <div class="hero-texto">
+
+                    <span class="etiqueta">Conheça a Nexa Play</span>
+
+                    <h1>
+                        Transformando o estudo em uma
+                        <span>aventura.</span>
+                    </h1>
+
+                    <p>
+                        Conhecimento, curiosidade e diversão em um só lugar.
+                    </p>
+
+                    <p>
+                        A Nexa Play é uma proposta de plataforma educacional
+                        que une conteúdos de estudo e atividades interativas
+                        para tornar a aprendizagem mais
+                        <span class="texto-destaque">dinâmica e acessível.</span>
+                    </p>
+
+                    <p>
+                        Acreditamos que aprender não precisa ser uma tarefa
+                        monótona. Com curiosidade, prática e desafios,
+                        cada pessoa pode descobrir novas formas de aprender.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+
+            <footer class="rodape">
+
+                <p>
+                    <img class="logo-rodape" src="../static/img/logo-nexa-play.svg" alt="Nexa Play" width="70" height="12">
+                    — Aprenda. Jogue. Evolua.
+                </p>
+
+                <p>
+                    Conhecimento é o começo de toda aventura.
+                </p>
+
+                <p>
+                    © 2026 Nexa Play. Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+</body>
+</html>

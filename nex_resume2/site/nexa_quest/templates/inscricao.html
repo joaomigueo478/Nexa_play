@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscrição | Nexa Play</title>
+    <link rel="stylesheet" href="../static/css/menu.css">
+    <script defer src="../static/js/menu.js"></script>
+
+    <script>
+        if (location.protocol === "file:") {
+            const inscricao = new URL("http://127.0.0.1:53199/inscricao.html");
+            const parametros = new URLSearchParams(location.search);
+            for (const nome of ["modo", "retorno", "plano"]) {
+                if (parametros.has(nome)) inscricao.searchParams.set(nome, parametros.get(nome));
+            }
+            location.replace(inscricao.href);
+        }
+    </script>
+
+<style>
+
+
+/* =========================================
+   INTRO ANIMADA — NEXA PLAY INSCRIÇÃO
+========================================= */
+
+/* Tela creme que se transforma na lateral */
+
+.intro-inscricao {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #F0EEE4;
+    color: #551887;
+
+    animation: introVirarLateral 1.35s
+        cubic-bezier(.76, 0, .24, 1)
+        2.8s forwards;
+}
+
+/* Logo centralizada */
+
+.intro-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    animation:
+        introLogoAparecer .85s ease .2s both,
+        introLogoSumir .55s ease 2.1s forwards;
+}
+
+.intro-logo-imagem {
+    display: block;
+    width: min(76vw, 320px);
+    height: auto;
+    max-height: 152px;
+    object-fit: contain;
+}
+
+.intro-logo p {
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Animação de entrada da logo */
+
+@keyframes introLogoAparecer {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Logo desaparece antes da transição */
+
+@keyframes introLogoSumir {
+    to {
+        opacity: 0;
+        transform: translateY(-12px) scale(.94);
+    }
+}
+
+/* O creme se transforma no painel lateral */
+
+@keyframes introVirarLateral {
+    0% {
+        clip-path: inset(0 0 0 0);
+        border-radius: 0;
+        opacity: 1;
+    }
+
+    99% {
+        clip-path: inset(0 62% 0 0);
+        border-radius: 0 45% 45% 0 / 0 22% 22% 0;
+        opacity: 1;
+    }
+
+    100% {
+        clip-path: inset(0 62% 0 0);
+        border-radius: 0 45% 45% 0 / 0 22% 22% 0;
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Impede que a página apareça antes da transição */
+
+.painel-formulario {
+    animation: formularioRevelar .8s ease 3.1s both;
+}
+
+@keyframes formularioRevelar {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Celular: o painel creme fica em cima */
+
+@media (max-width: 800px) {
+    @keyframes introVirarLateral {
+        0% {
+            clip-path: inset(0 0 0 0);
+            border-radius: 0;
+            opacity: 1;
+        }
+
+        99% {
+            clip-path: inset(0 0 0 0);
+            transform: translateY(-100%);
+            opacity: 1;
+        }
+
+        100% {
+            clip-path: inset(0 0 0 0);
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-inscricao {
+        display: none;
+        animation: none;
+    }
+
+    .painel-formulario {
+        animation: none;
+    }
+}
+
+
+/* =====================================
+   REFINAMENTO VISUAL — INSCRIÇÃO
+===================================== */
+
+/* Fundo mais sofisticado no painel roxo */
+.painel-formulario {
+    background:
+        radial-gradient(
+            circle at 85% 12%,
+            rgba(152, 214, 17, .10),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 15% 75%,
+            rgba(255, 255, 255, .07),
+            transparent 38%
+        ),
+        linear-gradient(
+            145deg,
+            #721ABF 0%,
+            #651DA7 55%,
+            #551887 100%
+        );
+}
+
+/* Melhoria discreta nos campos */
+.campo input {
+    border: 1px solid rgba(255, 255, 255, .10);
+    transition:
+        border-color .25s,
+        box-shadow .25s,
+        background .25s;
+}
+
+.campo input:focus {
+    border-color: var(--verde);
+    background: #4C167B;
+    box-shadow: 0 0 0 3px rgba(152, 214, 17, .12);
+}
+
+/* ==================================
+   NEXA PLAY — TELA DE INSCRIÇÃO
+   ================================== */
+
+
+:root {
+    --roxo: #721ABF;
+    --roxo-escuro: #551887;
+    --roxo-profundo: #551887;
+    --creme: #F0EEE4;
+    --verde: #98D611;
+    --branco: #FFFFFF;
+    --texto: #FFFFFF;
+    --texto-suave: #F0EEE4;
+    --campo: #551887;
+    --violeta: #8A2BE2;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--roxo);
+    color: var(--texto);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+}
+
+/* Estrutura principal */
+
+.pagina-cadastro {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    min-height: calc(100vh - var(--nexa-altura-menu, 90px));
+    overflow: hidden;
+}
+
+/* Painel claro com curva */
+
+.painel-marca {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 35px;
+    background: var(--creme);
+    color: var(--roxo-escuro);
+    border-radius: 0 45% 45% 0 / 0 22% 22% 0;
+    z-index: 2;
+}
+
+.marca {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.marca h1 {
+    width: min(100%, 260px);
+    margin: 0;
+}
+
+.marca-login-imagem {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 122px;
+    object-fit: contain;
+}
+
+.marca p {
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Painel roxo */
+
+
+.painel-formulario {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 7% 35px 3%;
+
+}
+
+
+/* Conteúdo do formulário */
+
+
+.formulario-conteudo {
+    width: 100%;
+    max-width: 440px;
+    margin: 35px auto 0;
+    padding: 20px 10px 2px;
+    box-sizing: border-box;
+}
+
+.subtitulo {
+    margin: 0 0 10px;
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.formulario-conteudo h2 {
+    margin: 0;
+    color: var(--branco);
+    font-size: clamp(29px, 4vw, 38px);
+    letter-spacing: -1px;
+}
+
+.descricao {
+    max-width: 390px;
+    margin: 13px 0 26px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Campos */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.campo label {
+    color: var(--branco);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.campo input {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    outline: none;
+    background: var(--campo);
+    color: var(--branco);
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input::placeholder {
+    color: #c4b0e9;
+}
+
+.campo input:focus {
+    border-color: transparent;
+    box-shadow: 0 0 0 3px rgba(200, 255, 50, 0.15);
+}
+
+/* Aceite da política */
+
+.termos {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 21px 0;
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.termos input {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin: 2px 0 0;
+    accent-color: var(--verde);
+}
+
+.termos a,
+.login a {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* Botão principal */
+
+.botao-principal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 30px;
+    background: var(--verde);
+    color: var(--roxo-escuro);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.botao-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(20, 0, 50, 0.25);
+}
+
+.botao-principal:focus-visible {
+    outline: 3px solid var(--branco);
+    outline-offset: 4px;
+}
+
+/* Rodapé do formulário */
+
+.login {
+    margin: 23px 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    text-align: center;
+}
+
+.aviso {
+    margin: 20px 0 0;
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* Adaptação para telas menores */
+
+@media (max-width: 800px) {
+    .pagina-cadastro {
+        grid-template-columns: 1fr;
+        overflow: visible;
+    }
+
+    .painel-marca {
+        min-height: 220px;
+        padding: 35px 20px 45px;
+        border-radius: 0 0 50% 12% / 0 0 18% 8%;
+    }
+
+    .marca h1 {
+        max-width: 220px;
+    }
+
+    .marca-login-imagem {
+        max-height: 105px;
+    }
+
+    .marca p {
+        font-size: 10px;
+    }
+
+    .painel-formulario {
+        padding: 22px 7% 35px;
+    }
+
+    .formulario-conteudo {
+        max-width: 440px;
+        padding-top: 35px;
+    }
+}
+
+@media (max-width: 420px) {
+    .painel-marca {
+        min-height: 190px;
+    }
+
+    .painel-formulario {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+
+    .formulario-conteudo h2 {
+        font-size: 30px;
+    }
+
+}
+
+
+
+/* ===== RODAPÉ DO NEXA PLAY ===== */
+
+.footer-site {
+    position: relative;
+    z-index: 3;
+    padding: 28px 7% 16px;
+    background: #551887;
+    color: #F0EEE4;
+}
+
+.footer-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-marca h2 {
+    margin: 0;
+}
+
+.footer-marca-imagem {
+    display: block;
+    width: 132px;
+    height: 32px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.footer-marca p {
+    margin: 5px 0 0;
+    color: #F0EEE4;
+    font-size: 12px;
+}
+
+.footer-frase {
+    max-width: 260px;
+    margin: 0;
+    color: #F0EEE4;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-links a {
+    color: #98D611;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #F0EEE4;
+    text-decoration: underline;
+}
+
+.footer-base {
+    max-width: 1200px;
+    margin: 22px auto 0;
+    padding-top: 15px;
+    border-top: 1px solid #721ABF;
+    text-align: center;
+}
+
+.footer-base p {
+    margin: 0;
+    color: #F0EEE4;
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 800px) {
+    .footer-site {
+        padding: 28px 6% 18px;
+    }
+
+    .footer-conteudo {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .footer-marca-imagem {
+        margin-inline: auto;
+        object-position: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+    <nexa-menu data-pagina="login"></nexa-menu>
+
+<!-- INTRODUÇÃO ANIMADA -->
+
+<div class="intro-inscricao" aria-hidden="true">
+    <div class="intro-logo">
+        <img class="intro-logo-imagem" src="../static/img/logo-nexa-play.svg" alt="">
+        <p>Aprenda. Jogue. Evolua.</p>
+    </div>
+</div>
+
+
+
+    <main class="pagina-cadastro">
+
+        <!-- Painel da identidade visual -->
+        <section class="painel-marca">
+            <div class="marca">
+                <h1><img class="marca-login-imagem" src="../static/img/logo-nexa-play.svg" alt="Nexa Play"></h1>
+                <p>Aprenda. Jogue. Evolua.</p>
+            </div>
+        </section>
+
+        <!-- Formulário de inscrição -->
+        <section class="painel-formulario">
+            <div class="formulario-conteudo" id="cadastro">
+                <p class="subtitulo">SUA AVENTURA COMEÇA AQUI</p>
+
+                <h2>Crie sua conta</h2>
+
+                <p class="descricao">
+                    Prepare-se para aprender de um jeito diferente.
+                    Faça seu cadastro e entre nessa missão!
+                </p>
+
+                <p class="descricao" id="status-autenticacao" role="alert" hidden></p>
+
+                <form id="form-cadastro" action="/api/auth/cadastro" method="post">
+
+                    <div class="campo">
+                        <label for="nome">Nome completo</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite seu nome"
+                            autocomplete="name"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            autocomplete="email"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="cpf">CPF</label>
+                        <input
+                            type="text"
+                            id="cpf"
+                            name="cpf"
+                            placeholder="000.000.000-00"
+                            inputmode="numeric"
+                            maxlength="14"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">Crie uma senha</label>
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Crie uma senha segura"
+                            autocomplete="new-password"
+                            minlength="8"
+                            maxlength="128"
+                            required
+                        >
+                    </div>
+
+                    <label class="termos">
+                        <input type="checkbox" name="privacidade" required>
+
+                        <span>
+                            Li e aceito os termos de uso e a
+                            <a href="#privacidade">política de privacidade</a>
+                            do Nexa Play.
+                        </span>
+                    </label>
+
+                    <button class="botao-principal" type="submit">
+                        CRIAR CONTA <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="login">
+                    Já tem uma conta?
+                    <a href="inscricao.html?modo=entrar">Entrar</a>
+                </p>
+
+                <p class="aviso">
+                    Sua próxima missão começa com um novo conhecimento.
+                </p>
+            </div>
+        </section>
+    </main>
+
+<footer class="footer-site">
+    <div class="footer-conteudo">
+
+        <div class="footer-marca">
+            <h2><img class="footer-marca-imagem" src="../static/img/logo-nexa-play-clara.svg" alt="Nexa Play"></h2>
+            <p>Aprenda. Jogue. Evolua.</p>
+        </div>
+
+        <p class="footer-frase">
+            Sua próxima aventura começa com um novo conhecimento.
+        </p>
+
+        <nav class="footer-links" aria-label="Links do rodapé">
+            <a href="#termos">Termos de uso</a>
+            <a href="#privacidade">Privacidade</a>
+            <a href="mailto:contato@nexaquest.com">Contato</a>
+        </nav>
+
+    </div>
+
+    <div class="footer-base">
+        <p>© 2026 Nexa Play. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<template id="modelo-login">
+    <form id="form-login" action="/api/auth/login" method="post">
+        <div class="campo">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" name="email" placeholder="Digite seu e-mail"
+                   autocomplete="username" maxlength="100" required>
+        </div>
+        <div class="campo">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" name="senha" placeholder="Digite sua senha"
+                   autocomplete="current-password" maxlength="128" required>
+        </div>
+        <button class="botao-principal" type="submit">
+            ENTRAR <span aria-hidden="true">→</span>
+        </button>
+    </form>
+</template>
+
+<script type="module" src="/static/js/autenticacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha conta | Nexa Play</title>
+    <link rel="stylesheet" href="../static/css/menu.css">
+    <link rel="stylesheet" href="/static/css/conta.css">
+    <script defer src="../static/js/menu.js"></script>
+</head>
+<body class="pagina-perfil">
+    <nexa-menu data-pagina="conta"></nexa-menu>
+
+    <main class="pagina-usuario" aria-label="Minha conta">
+        <p class="conta-status" id="status-conta" role="status">Carregando sua conta…</p>
+
+        <section class="perfil" id="perfil" aria-labelledby="nome-usuario" hidden>
+            <div class="perfil-identidade">
+                <span class="perfil-avatar" id="avatar-iniciais" aria-hidden="true"></span>
+                <div class="perfil-dados">
+                    <p class="perfil-rotulo">Minha conta</p>
+                    <h1 class="nome-usuario" id="nome-usuario"></h1>
+                    <p class="email-usuario" id="email-usuario"></p>
+                </div>
+            </div>
+            <img class="perfil-mascote" src="../static/img/camaleao.png" alt="" width="188" height="188">
+        </section>
+
+        <div class="conta-paineis">
+            <section class="cartao-conta configuracoes-conta" id="configuracoes-conta" aria-labelledby="titulo-configuracoes" hidden>
+                <h2 id="titulo-configuracoes">Configurações</h2>
+                <div class="configuracoes-acoes">
+                    <button class="configuracao-botao" type="button" id="editar-nome" aria-haspopup="dialog">
+                        <span>Alterar nome</span>
+                        <span class="configuracao-seta" aria-hidden="true">→</span>
+                    </button>
+                    <button class="configuracao-botao" type="button" id="alterar-senha" aria-haspopup="dialog">
+                        <span>Alterar senha</span>
+                        <span class="configuracao-seta" aria-hidden="true">→</span>
+                    </button>
+                </div>
+                <div class="acoes-conta">
+                    <button type="button" id="sair-conta" hidden>Sair da conta</button>
+                </div>
+            </section>
+
+            <section class="cartao-conta jornada-conta" id="jornada-conta" aria-labelledby="titulo-jornada" hidden>
+                <h2 id="titulo-jornada">Minhas jornadas</h2>
+                <ul class="jornadas-conta" id="lista-jornadas-conta" hidden></ul>
+                <p class="jornada-vazia" id="jornada-vazia" hidden>Nenhuma jornada disponível.</p>
+            </section>
+        </div>
+    </main>
+
+    <dialog class="conta-dialogo" id="dialogo-nome" aria-labelledby="titulo-editar-nome">
+        <form id="form-nome" method="post">
+            <div class="dialogo-cabecalho">
+                <h2 id="titulo-editar-nome">Alterar nome</h2>
+                <button class="dialogo-fechar" type="button" data-fechar aria-label="Fechar">×</button>
+            </div>
+            <label class="conta-campo">
+                <span>Nome de jogador</span>
+                <input type="text" name="nome_jogador" autocomplete="name" maxlength="30" required autofocus>
+            </label>
+            <p class="dialogo-feedback" id="feedback-nome" role="alert" hidden></p>
+            <div class="dialogo-acoes">
+                <button class="dialogo-secundario" type="button" data-fechar>Cancelar</button>
+                <button class="dialogo-principal" type="submit">Salvar nome</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="conta-dialogo" id="dialogo-senha" aria-labelledby="titulo-alterar-senha">
+        <form id="form-senha" method="post">
+            <div class="dialogo-cabecalho">
+                <h2 id="titulo-alterar-senha">Alterar senha</h2>
+                <button class="dialogo-fechar" type="button" data-fechar aria-label="Fechar">×</button>
+            </div>
+            <label class="conta-campo">
+                <span>Senha atual</span>
+                <input type="password" name="senha_atual" autocomplete="current-password" maxlength="128" required autofocus>
+            </label>
+            <label class="conta-campo">
+                <span>Nova senha</span>
+                <input type="password" name="nova_senha" autocomplete="new-password" minlength="8" maxlength="128"
+                       aria-describedby="requisitos-senha" required>
+            </label>
+            <p class="conta-ajuda" id="requisitos-senha">Use pelo menos 8 caracteres.</p>
+            <label class="conta-campo">
+                <span>Confirme a nova senha</span>
+                <input type="password" name="confirmacao" autocomplete="new-password" minlength="8" maxlength="128" required>
+            </label>
+            <p class="dialogo-feedback" id="feedback-senha" role="alert" hidden></p>
+            <div class="dialogo-acoes">
+                <button class="dialogo-secundario" type="button" data-fechar>Cancelar</button>
+                <button class="dialogo-principal" type="submit">Salvar senha</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="rodape-conta">
+        <p>
+            <img class="logo-rodape" src="../static/img/logo-nexa-play.svg" alt="Nexa Play" width="65" height="11">
+            — Aprenda. Jogue. Evolua.
+        </p>
+        <p>© 2026 Nexa Play. Todos os direitos reservados.</p>
+    </footer>
+
+    <script type="module" src="/static/js/conta.js"></script>
+</body>
+</html>
